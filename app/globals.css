@@ -37,6 +37,10 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* girly-pop accents */
+  --bm-pink: oklch(0.75 0.21 343); /* vibrant pink */
+  --bm-blue: oklch(0.72 0.16 250); /* pop blue */
+  --bm-purple: oklch(0.68 0.19 300); /* fun purple */
 }
 
 .dark {
@@ -72,6 +76,9 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
+  --bm-pink: oklch(0.72 0.23 343);
+  --bm-blue: oklch(0.68 0.18 250);
+  --bm-purple: oklch(0.66 0.22 300);
 }
 
 @theme inline {
@@ -156,6 +163,33 @@
       transform: translateX(110%);
     }
   }
+  @keyframes bm-rotate {
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+  @keyframes bm-rotate-rev {
+    to {
+      transform: translate(-50%, -50%) rotate(-360deg);
+    }
+  }
+  @keyframes bm-pulse-pop {
+    0%,
+    100% {
+      transform: scale(0.98);
+    }
+    50% {
+      transform: scale(1.03);
+    }
+  }
+  @keyframes bm-sweep-loop {
+    0% {
+      transform: translateX(-20%);
+    }
+    100% {
+      transform: translateX(120%);
+    }
+  }
 
   .animate-bm-pop {
     animation: bm-pop 700ms ease-out both;
@@ -166,11 +200,27 @@
   .animate-bm-sweep {
     animation: bm-sweep 2500ms ease-in-out forwards;
   }
+  .animate-bm-rotate-slow {
+    animation: bm-rotate 10s linear infinite;
+  }
+  .animate-bm-rotate-rev {
+    animation: bm-rotate-rev 12s linear infinite;
+  }
+  .animate-bm-pulse-pop {
+    animation: bm-pulse-pop 1200ms ease-in-out infinite;
+  }
+  .animate-bm-sweep-loop {
+    animation: bm-sweep-loop 1600ms linear infinite;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .animate-bm-pop,
     .animate-bm-float,
-    .animate-bm-sweep {
+    .animate-bm-sweep,
+    .animate-bm-rotate-slow,
+    .animate-bm-rotate-rev,
+    .animate-bm-pulse-pop,
+    .animate-bm-sweep-loop {
       animation: none !important;
     }
   }
