@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -121,5 +121,57 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes bm-pop {
+    0% {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes bm-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes bm-sweep {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(110%);
+    }
+  }
+
+  .animate-bm-pop {
+    animation: bm-pop 700ms ease-out both;
+  }
+  .animate-bm-float {
+    animation: bm-float 3s ease-in-out infinite;
+  }
+  .animate-bm-sweep {
+    animation: bm-sweep 2500ms ease-in-out forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-bm-pop,
+    .animate-bm-float,
+    .animate-bm-sweep {
+      animation: none !important;
+    }
   }
 }

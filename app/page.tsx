@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import LandingSplash from "@/components/landing-splash"
 import Uploader from "@/components/uploader"
+import AboutSection from "@/components/about-section"
 
 export default function Page() {
   return (
@@ -19,6 +20,8 @@ export default function Page() {
           <LandingSplash />
         </Suspense>
         <div className="mx-auto max-w-3xl w-full px-4 py-8">
+          {/* About section above the upload option */}
+          <AboutSection />
           <section aria-label="Baddie Meter Uploader" className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <h2 className="text-balance text-2xl font-semibold">Upload a photo</h2>
