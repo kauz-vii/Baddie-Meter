@@ -22,9 +22,9 @@ export default function ResultCard({
   const pct = Math.max(0, Math.min(100, Math.round(score)))
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden bm-pop-in">
       <CardHeader>
-        <CardTitle className="text-pretty">
+        <CardTitle className="text-pretty animate-bm-pop">
           {pct}% {label}
         </CardTitle>
       </CardHeader>
@@ -57,6 +57,11 @@ export default function ResultCard({
           </div>
           <p className="text-pretty text-sm text-muted-foreground">{message}</p>
         </div>
+
+        <p className="text-center text-sm italic text-foreground/80">
+          No matter which one you are — <span className="font-semibold">Baddie</span> or{" "}
+          <span className="font-semibold">Pookie</span> — keep slaying!
+        </p>
 
         <div className="flex justify-end">
           <Button variant="secondary" onClick={onReset} aria-label="Try another image">

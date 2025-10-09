@@ -213,6 +213,298 @@
     animation: bm-sweep-loop 1600ms linear infinite;
   }
 
+  /* random drift animations for pills */
+  @keyframes bm-drift-a {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    20% {
+      transform: translate(6px, -10px) rotate(8deg);
+    }
+    45% {
+      transform: translate(-4px, -6px) rotate(-6deg);
+    }
+    70% {
+      transform: translate(10px, 6px) rotate(4deg);
+    }
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+  }
+  @keyframes bm-drift-b {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(-8px, 4px) rotate(-8deg);
+    }
+    55% {
+      transform: translate(5px, -9px) rotate(6deg);
+    }
+    85% {
+      transform: translate(-2px, 6px) rotate(3deg);
+    }
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+  }
+  @keyframes bm-drift-c {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    30% {
+      transform: translate(8px, 8px) rotate(10deg);
+    }
+    60% {
+      transform: translate(-10px, 2px) rotate(-7deg);
+    }
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+  }
+  .animate-bm-drift-a {
+    animation: bm-drift-a 5.5s ease-in-out infinite;
+  }
+  .animate-bm-drift-b {
+    animation: bm-drift-b 6.2s ease-in-out infinite;
+  }
+  .animate-bm-drift-c {
+    animation: bm-drift-c 7s ease-in-out infinite;
+  }
+
+  /* shimmering loader track + orb */
+  @keyframes bm-shimmer {
+    0% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 200% 0%;
+    }
+  }
+  .bm-loader-track {
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--bm-pink) 22%, transparent) 0%,
+      color-mix(in oklch, var(--bm-blue) 22%, transparent) 50%,
+      color-mix(in oklch, var(--bm-purple) 22%, transparent) 100%
+    );
+    background-size: 200% 100%;
+    animation: bm-shimmer 2s linear infinite;
+  }
+
+  @keyframes bm-orb {
+    0% {
+      transform: translateX(-10%) translateY(-50%);
+    }
+    100% {
+      transform: translateX(110%) translateY(-50%);
+    }
+  }
+  .animate-bm-orb {
+    animation: bm-orb 1600ms cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+  }
+
+  /* Gradient background animation */
+  @keyframes bm-gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  .bm-gradient-bg {
+    background: radial-gradient(
+        1200px 800px at 15% 20%,
+        color-mix(in oklch, var(--bm-pink) 25%, transparent),
+        transparent 60%
+      ), radial-gradient(1000px 700px at 85% 25%, color-mix(in oklch, var(--bm-blue) 22%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 40% 80%, color-mix(in oklch, var(--bm-purple) 22%, transparent), transparent 60%),
+      linear-gradient(120deg, var(--bm-pink), var(--bm-purple), var(--bm-blue));
+    background-size: 200% 200%;
+    animation: bm-gradient-shift 16s ease-in-out infinite;
+    filter: saturate(1.05) brightness(1.02);
+  }
+
+  /* Soft vignette around edges */
+  .bm-vignette {
+    box-shadow: inset 0 0 240px 120px color-mix(in oklch, var(--background) 65%, transparent);
+  }
+
+  /* Morphing color blobs */
+  @keyframes bm-blob-morph {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1) skew(0);
+      border-radius: 44% 56% 46% 54% / 58% 42% 58% 42%;
+    }
+    50% {
+      transform: translate3d(4%, -2%, 0) scale(1.08) rotate(3deg);
+      border-radius: 54% 46% 55% 45% / 42% 58% 41% 59%;
+    }
+    100% {
+      transform: translate3d(-3%, 3%, 0) scale(0.95) rotate(-2deg);
+      border-radius: 48% 52% 58% 42% / 55% 45% 50% 50%;
+    }
+  }
+  .bm-blob {
+    position: absolute;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.16;
+    animation: bm-blob-morph 20s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* Camera flash + glitter burst (one-time) */
+  @keyframes bm-camera-flash {
+    0% {
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.95;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .bm-flash {
+    background: white;
+    mix-blend-mode: screen;
+    animation: bm-camera-flash 750ms ease-out both;
+  }
+  @keyframes bm-glitter-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    25% {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.02);
+    }
+  }
+  .bm-glitter {
+    pointer-events: none;
+    background-image: radial-gradient(
+        2px 2px at 10% 20%,
+        color-mix(in oklch, var(--bm-pink) 70%, white),
+        transparent 60%
+      ), radial-gradient(2px 2px at 30% 60%, color-mix(in oklch, var(--bm-blue) 70%, white), transparent 60%),
+      radial-gradient(2px 2px at 70% 30%, color-mix(in oklch, var(--bm-purple) 70%, white), transparent 60%),
+      radial-gradient(2px 2px at 85% 70%, color-mix(in oklch, var(--bm-pink) 70%, white), transparent 60%);
+    animation: bm-glitter-pop 1200ms ease-out both;
+    opacity: 0;
+  }
+
+  /* Eyeliner sweep underline */
+  @keyframes bm-eyeline-sweep {
+    0% {
+      transform: translateX(-20%) scaleX(0.4);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.85;
+    }
+    50% {
+      transform: translateX(0) scaleX(1);
+      opacity: 0.95;
+    }
+    100% {
+      transform: translateX(120%) scaleX(0.8);
+      opacity: 0;
+    }
+  }
+  .bm-eyeline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklch, var(--bm-pink) 55%, white),
+      color-mix(in oklch, var(--bm-purple) 55%, white),
+      color-mix(in oklch, var(--bm-blue) 55%, white),
+      transparent
+    );
+    border-radius: 999px;
+    animation: bm-eyeline-sweep 4200ms ease-in-out infinite;
+    filter: drop-shadow(0 0 4px color-mix(in oklch, var(--bm-purple) 45%, transparent));
+    opacity: 0.6;
+  }
+
+  /* Reactive floating particles (use CSS vars --x, --y, --d, --h) */
+  @keyframes bm-particle-float {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translate3d(0, -16px, 0) scale(1.05);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.6;
+    }
+  }
+  .bm-particle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--bm-pink) 35%, white);
+    box-shadow: 0 0 10px color-mix(in oklch, var(--bm-pink) 40%, transparent), 0 0 20px
+      color-mix(in oklch, var(--bm-blue) 25%, transparent);
+    animation: bm-particle-float var(--h, 9s) ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 10px));
+    will-change: transform, opacity;
+    opacity: 0.75;
+  }
+
+  /* Add a mask so pills never overlap the centered title area */
+  .bm-pills-mask {
+    /* Hide a circular region in the center so chips stay around the edges */
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0 22vmin, black 24vmin);
+    mask-image: radial-gradient(circle at 50% 50%, transparent 0 22vmin, black 24vmin);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Soft multi-color glow for the hero title (matches pink→purple→blue vibe) */
+  .bm-title-glow {
+    color: var(--foreground);
+    text-shadow: 0 0 12px color-mix(in oklch, var(--bm-purple) 55%, transparent), 0 0 28px
+      color-mix(in oklch, var(--bm-pink) 35%, transparent), 0 0 48px
+      color-mix(in oklch, var(--bm-blue) 35%, transparent);
+  }
+
+  /* Simple reusable pop-in animation utility */
+  .bm-pop-in {
+    animation: bm-pop 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Splash exit (fade + slight blur + scale down) used before redirect */
+  @keyframes bm-splash-exit-kf {
+    to {
+      opacity: 0;
+      filter: blur(10px);
+      transform: scale(0.98);
+    }
+  }
+  .bm-splash-exit {
+    animation: bm-splash-exit-kf 320ms ease forwards;
+    will-change: opacity, filter, transform;
+  }
+
+  /* Reduced motion disables new animations too */
   @media (prefers-reduced-motion: reduce) {
     .animate-bm-pop,
     .animate-bm-float,
@@ -220,7 +512,20 @@
     .animate-bm-rotate-slow,
     .animate-bm-rotate-rev,
     .animate-bm-pulse-pop,
-    .animate-bm-sweep-loop {
+    .animate-bm-sweep-loop,
+    .animate-bm-drift-a,
+    .animate-bm-drift-b,
+    .animate-bm-drift-c,
+    .bm-loader-track,
+    .animate-bm-orb,
+    .bm-gradient-bg,
+    .bm-blob,
+    .bm-glitter,
+    .bm-eyeline,
+    .bm-particle,
+    .bm-flash,
+    .bm-pop-in,
+    .bm-splash-exit {
       animation: none !important;
     }
   }
